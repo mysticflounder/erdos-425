@@ -1,0 +1,112 @@
+# formalization.yaml (v0.3): metadata for this formalization.
+# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill.
+
+version: "v0.3"
+
+project:
+  name: "erdos-425"
+  authors: ["mysticflounder"]
+  license: "MIT"
+
+arxiv_categories: ["math.NT", "math.CO"]
+msc2020: ["11B83", "11N05", "05C35", "05B10"]
+
+sources:
+  - title: "Erdős Problem #425"
+    authors: ["Thomas Bloom (site editor)"]
+    id: "https://www.erdosproblems.com/425"
+    type: "web page"
+    note: "Source of the question. Both of its parts stay open."
+  - title: "Erdős #425(i): a lower bound with multiplied semiprimes"
+    authors: ["mysticflounder"]
+    id: "proof.md in this repository"
+    type: "informal proof"
+    note: "The proof that is formalized here."
+  - title: "On some applications of graph theory to number theoretic problems"
+    authors: ["Paul Erdős"]
+    id: "Publ. Ramanujan Inst. 1 (1968/69)"
+    type: "article"
+    note: "The order of the second term of F(n)."
+  - title: "On sequences of integers no one of which divides the product of two others and on some related problems"
+    authors: ["Paul Erdős"]
+    id: "Tomsk, 1938"
+    type: "article"
+    note: "First lower bound of this order, with constant 1/36."
+  - title: "Lower bound 3.499 for Erdős problem 425"
+    authors: ["K. Kitamura"]
+    id: "https://github.com/KitaKen1/erdos-425-lower-bound-3499-attempt"
+    type: "repository"
+    note: "Best earlier lower constant found; the band method with one colour."
+  - title: "An affine analogue of Singer's theorem"
+    authors: ["R. C. Bose"]
+    id: "J. Indian Math. Soc. 6 (1942)"
+    type: "article"
+    note: "Source of Lemma 1, which is proved here in full."
+
+status:
+  scope: >
+    The lower bound F(n) ≥ π(n) + c n^(3/4) (log n)^(-3/2) for every c < Cstar and all
+    large n, the bounds 3.88046878895653 < Cstar < 3.88046878895654, and the liminf
+    form with the constant 3.8804. No hypotheses: the prime number theorem is taken
+    from Mathlib.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  theorems:
+    - "Headline.erdos_425"
+    - "Headline.erdos_425_liminf"
+  main_results:
+    - declaration: "Erdos425.erdos_425"
+      file: "Erdos425.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+    - declaration: "Erdos425.erdos_425_liminf"
+      file: "Erdos425.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code"
+      cost:
+        wall_time: "{{NEEDS_ADAM_INPUT}}"
+        spend_usd: "{{NEEDS_ADAM_INPUT}}"
+        hardware: "{{NEEDS_ADAM_INPUT}}"
+        tokens: "{{NEEDS_ADAM_INPUT}}"
+  notes: >
+    Claude agents wrote the informal proof, the supporting programs and the Lean code
+    in December 2026.
+
+fidelity:
+  divergences: >
+    None known. The liminf is taken in the extended reals, so it is defined without a
+    boundedness assumption.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >
+    One AI referee confirmed the informal proof (referee/0425-proof1.json). No human
+    peer review.
+
+alignment:
+  namespace: "Erdos425 (restated under Headline)"
+  statements:
+    - source: "proof.md, Theorem 1"
+      lean: "Erdos425.erdos_425"
+      module: "Erdos425"
+      status: "proved"
+    - source: "proof.md, Theorem 1, last sentence"
+      lean: "Erdos425.erdos_425_liminf"
+      module: "Erdos425"
+      status: "proved"
+    - source: "proof.md, Theorem 2 (general band principle)"
+      lean: "Erdos425.band_principle"
+      module: "Erdos425"
+      status: "proved"
