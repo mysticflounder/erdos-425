@@ -19,10 +19,12 @@ There is one group, [`Headline/`](Headline/):
 |---|---|
 | `Headline.erdos_425` | `Erdos425.erdos_425` |
 | `Headline.erdos_425_liminf` | `Erdos425.erdos_425_liminf` |
+| `Headline.band_principle` | `Erdos425.band_principle` |
 
-A reader has to check only `Challenge.lean`: that its definitions (`F`, and the
-explicit constant `Cstar`) and its two statements say what the README says. The
-general band principle (`Erdos425.band_principle`) is not in the gate.
+The first two are Theorem 1 of the paper, the third is Theorem 2 for finite unions
+of half-open intervals. A reader has to check only `Challenge.lean`: that its
+definitions (`F`, `bandCoeff`, `IsBandSet` and the explicit constant `Cstar`) and
+its three statements say what the README says.
 
 ## Quick check
 
@@ -73,7 +75,8 @@ COMPARATOR_NANODA="$TOOLS/nanoda/target/release/nanoda_bin" \
 The Lean v4.37.0 toolchain also ships a `nanoda_bin`, which `lake env` finds when
 `COMPARATOR_NANODA` is not set. Building nanoda from its own repository keeps this
 kernel independent of the toolchain. On 26 December 2026 the run succeeded locally
-(macOS, `fake-landrun.sh`) with each of the two.
+(macOS, `fake-landrun.sh`) with each of the two, on the gate as it was then, with the
+first two theorems.
 
 `fake-landrun.sh` runs without a sandbox and is meant for systems without
 [landrun](https://github.com/Zouuup/landrun), such as macOS. The workflow

@@ -1,2 +1,14 @@
 .lake/
 __pycache__/
+
+# optimiser output
+/out.json
+
+# LaTeX build files
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc

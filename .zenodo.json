@@ -1,0 +1,25 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Distinct pair products and multiplied semiprimes: a lower bound for Erdős Problem 425",
+  "creators": [
+    {
+      "name": "McKenna, Adam"
+    }
+  ],
+  "description": "Let F(n) be the largest size of a subset of {1, ..., n} whose products of two distinct elements are pairwise distinct. We prove that the liminf of (F(n) - π(n)) (log n)^(3/2) n^(-3/4) is at least 3.8804. The construction adds integers kpq, with p, q primes and k in {1, 2, 3}, chosen along the edges of edge-coloured graphs built from Bose's relative difference set. The bound and the band principle behind it are formalised in Lean 4 with no hypotheses. This is not the best claimed lower bound: J. C. Osorio Oviedo announced 4.45816279 in a note dated December 28, 2026. The existence of the limit remains open.\n\nThe work was written by AI agents and has had no human peer review.\n\nThe paper is the file paper/erdos-425.pdf in this record; its LaTeX source is paper/erdos-425.tex.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Erdős problems",
+    "multiplicative Sidon sets",
+    "distinct products",
+    "extremal combinatorics",
+    "relative difference sets",
+    "Lean 4",
+    "formal verification"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-29"
+}

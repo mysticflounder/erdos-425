@@ -3,8 +3,13 @@
 Status label: **PROVEN (1 AI referee report, confirmed: `referee/0425-proof1.json`)**, 2026-12-25.
 Both statements of Theorem 1 are also proved in Lean, with no hypotheses
 (`Erdos425.lean`, 2026-12-26).
-The problem itself (existence of the constant c) stays open; this is a better
-lower bound for the liminf.
+The problem itself (existence of the constant c) stays open; this is a lower
+bound for the liminf. It is not the best claimed one: see below.
+
+This file is the working proof that the referee checked and that the Lean code
+follows. The paper [`paper/erdos-425.pdf`](paper/erdos-425.pdf) gives the same
+results with references. Edits after 2026-12-25 add dates and attribution; the
+statements and proofs are those of that date.
 
 ## Statement
 
@@ -20,11 +25,18 @@ large n,
 
 In particular liminf_{n→∞} (F(n) − π(n)) (log n)^{3/2} n^{-3/4} ≥ 3.8804.
 
-The best lower constant I found published before this is 3.499 (K. Kitamura,
+On 2026-12-25 the best published lower constant found was 3.499 (K. Kitamura,
 erdosproblems.com forum thread 425, 6 June 2026, with a Lean proof that assumes
 the prime number theorem). That construction uses only primes and semiprimes pq.
-The new ingredient here is a set of elements k·p·q with a small multiplier
-k ∈ {1, 2, 3}. For these elements the collision condition is weaker than
+On 2026-12-28, J. C. Osorio Oviedo announced the constant 4.45816279
+(github.com/osvo/erdos-425-factor-partitions, `bands/`, commit 95f7489; a
+rational certificate, no Lean proof), which is larger than C*. His construction
+also uses elements m·p·p'; it lets the largest multiplier vary with the prime and
+forbids only four-cycles with equal products of opposite multipliers. With that
+largest multiplier constant and equal to m_b on W_b, his construction theorem
+gives formula (∗) of Theorem 2 (conditional on his theorem). The added
+ingredient here, relative to Kitamura's construction, is a set of elements
+k·p·q with a small multiplier k ∈ {1, 2, 3}. For these elements the collision condition is weaker than
 C₄-freeness (Lemma 3). Theorem 1 uses only the prime number theorem (PNT) and
 elementary finite-field facts.
 
@@ -92,6 +104,13 @@ and (s, t) determines (d, d'). If ρ_1 = 0 the second equation gives ρ_0 = 1,
 so α^g = 1 and g = 0, which is excluded. ∎
 
 ## 3. Coloured designs
+
+The quotient of a Bose–Chowla Sidon set by a subgroup, without colours, is the
+construction of Z. Füredi (*J. Combin. Theory Ser. A* 75 (1996) 141–144,
+doi:10.1006/jcta.1996.0067; not read by me) and of M. Tait and C. Timmons
+(arXiv:1801.09219, Section 4), which for a subgroup of order t | q − 1 gives
+graphs without K_{2,t+1}. Lemma 2 adds the colour of an edge, the property MC
+and the deletion needed for m | q² − 1.
 
 **Lemma 2.** Let q ≥ 5 be a prime and m ∈ {1, 2, 3}, so that m | q² − 1. Let
 V = ((q² − 1)/m)·G, the subgroup of G of order m, and let T ⊂ G be a set of
@@ -276,7 +295,10 @@ proves 3.88046878895653 < C* < 3.88046878895654 by exact rational arithmetic.
 
 For comparison, the same twelve windows with m_b = 1 give 3.3099
 (`certificate.py` prints both). Kitamura's own windows give 3.4985 with
-m_b = 1 and 3.6767 with m_b = 2 (`kk_colors.py`). The windows above were
+m_b = 1 and 3.6767 with m_b = 2 (`kk_colors.py`). His value 3.4990177 is the sum
+of the same twelve band values, 3.4984765, and a term 0.0005413 from an
+additional layered tail, which Theorem 2 does not include and for which
+`kitamura_12band_windows.csv` holds no window. The windows above were
 found by local optimisation (`cascade_opt.py`). I make no optimality claim.
 
 ## 7. Remarks
@@ -294,7 +316,8 @@ found by local optimisation (`cascade_opt.py`). I make no optimality claim.
    These elements already change the leading constant, so the extremal problem
    is not a pure C₄-free problem on primes.
 3. Larger colour sets {1,2,3,5,…} also satisfy (MS) and Lemma 2 extends to
-   m | q − 1 (then V ⊆ H and no coset is rich). The optimiser never preferred
+   m | q − 1 (then V ⊆ H and no coset is rich, and the underlying graph is that
+   of Tait–Timmons, Section 4, with t = m, up to the choice of T). The optimiser never preferred
    m ≥ 4 in this ansatz (`cascade_opt.py` with choices 1–6).
 
 ## Files

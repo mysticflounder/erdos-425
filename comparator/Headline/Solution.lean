@@ -8,7 +8,8 @@ import Erdos425
 
 The definitions and theorem statements are the same as in `Challenge.lean`. The
 short lemmas `*_eq` identify each definition with the one of the project, and the
-theorems then follow from `Erdos425.erdos_425` and `Erdos425.erdos_425_liminf`.
+theorems then follow from `Erdos425.erdos_425`, `Erdos425.erdos_425_liminf` and
+`Erdos425.band_principle`.
 -/
 
 open Filter MeasureTheory Set
@@ -35,6 +36,10 @@ noncomputable def pairArea (k : ℕ) (W : Set ℝ) : ℝ :=
 `m ∈ {1, 2, 3}`. -/
 noncomputable def bandCoeff (W : Set ℝ) (m : ℕ) : ℝ :=
   √2 * (∑ k ∈ Finset.Icc 1 m, pairArea k W) / √(m * volume.real W)
+
+/-- `W` is a finite union of bounded intervals `(x, y]` with left endpoints `x > 0`. -/
+def IsBandSet (W : Set ℝ) : Prop :=
+  ∃ S : Finset (ℝ × ℝ), (∀ I ∈ S, 0 < I.1) ∧ W = ⋃ I ∈ S, Ioc I.1 I.2
 
 /-- The lower windows `L_b = (x, y]`, `b = 0, …, 11`, of the band table (Section 6). -/
 noncomputable def lowerWindow : Fin 12 → ℝ × ℝ :=
@@ -82,6 +87,8 @@ theorem DistinctProducts_eq : @DistinctProducts = @Erdos425.DistinctProducts := 
 
 theorem pairArea_eq : @pairArea = @Erdos425.pairArea := rfl
 
+theorem IsBandSet_eq : @IsBandSet = @Erdos425.IsBandSet := rfl
+
 theorem lowerWindow_eq : @lowerWindow = @Erdos425.lowerWindow := rfl
 
 theorem upperWindow_eq : @upperWindow = @Erdos425.upperWindow := rfl
@@ -121,5 +128,17 @@ theorem erdos_425_liminf :
         (n : ℝ) ^ (-(3 / 4) : ℝ) : ℝ) : EReal)) atTop := by
   rw [F_eq]
   exact Erdos425.erdos_425_liminf
+
+/-- **Theorem 2** (general band principle), for finitely many pairwise disjoint sets `W i`, each
+a finite union of half-open intervals with positive left endpoints, and `m i ∈ {1, 2, 3}`
+colours. The `o(1)` is written with an arbitrary `δ > 0`. -/
+theorem band_principle {ι : Type*} [Fintype ι] (W : ι → Set ℝ) (hW : ∀ i, IsBandSet (W i))
+    (hdisj : Pairwise fun i j => Disjoint (W i) (W j))
+    (m : ι → ℕ) (hm : ∀ i, m i ∈ Finset.Icc 1 3) (δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ n : ℕ in atTop,
+      (Nat.primeCounting n : ℝ) + ((∑ i, bandCoeff (W i) (m i)) - δ) *
+        ((n : ℝ) ^ (3 / 4 : ℝ) * Real.log n ^ (-(3 / 2) : ℝ)) ≤ (F n : ℝ) := by
+  rw [F_eq, bandCoeff_eq]
+  exact Erdos425.band_principle W hW hdisj m hm δ hδ
 
 end Headline

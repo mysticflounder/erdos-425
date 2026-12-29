@@ -42,6 +42,10 @@ noncomputable def pairArea (k : ℕ) (W : Set ℝ) : ℝ :=
 noncomputable def bandCoeff (W : Set ℝ) (m : ℕ) : ℝ :=
   √2 * (∑ k ∈ Finset.Icc 1 m, pairArea k W) / √(m * volume.real W)
 
+/-- `W` is a finite union of bounded intervals `(x, y]` with left endpoints `x > 0`. -/
+def IsBandSet (W : Set ℝ) : Prop :=
+  ∃ S : Finset (ℝ × ℝ), (∀ I ∈ S, 0 < I.1) ∧ W = ⋃ I ∈ S, Ioc I.1 I.2
+
 /-- The lower windows `L_b = (x, y]`, `b = 0, …, 11`, of the band table (Section 6). -/
 noncomputable def lowerWindow : Fin 12 → ℝ × ℝ :=
   ![(2.0238e-10, 6.3589e-10),
@@ -99,6 +103,17 @@ theorem erdos_425_liminf :
     ((3.8804 : ℝ) : EReal) ≤ liminf (fun n : ℕ =>
       ((((F n : ℝ) - Nat.primeCounting n) * Real.log n ^ (3 / 2 : ℝ) *
         (n : ℝ) ^ (-(3 / 4) : ℝ) : ℝ) : EReal)) atTop :=
+  sorry
+
+/-- **Theorem 2** (general band principle), for finitely many pairwise disjoint sets `W i`, each
+a finite union of half-open intervals with positive left endpoints, and `m i ∈ {1, 2, 3}`
+colours. The `o(1)` is written with an arbitrary `δ > 0`. -/
+theorem band_principle {ι : Type*} [Fintype ι] (W : ι → Set ℝ) (hW : ∀ i, IsBandSet (W i))
+    (hdisj : Pairwise fun i j => Disjoint (W i) (W j))
+    (m : ι → ℕ) (hm : ∀ i, m i ∈ Finset.Icc 1 3) (δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ n : ℕ in atTop,
+      (Nat.primeCounting n : ℝ) + ((∑ i, bandCoeff (W i) (m i)) - δ) *
+        ((n : ℝ) ^ (3 / 4 : ℝ) * Real.log n ^ (-(3 / 2) : ℝ)) ≤ (F n : ℝ) :=
   sorry
 
 end Headline

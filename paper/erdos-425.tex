@@ -1,0 +1,699 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,tabularx,xcolor,array}
+\usepackage[font=small,labelfont=bf,margin=1em]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+% Recurring notation.
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\area}{area}
+\allowdisplaybreaks[2]
+\emergencystretch=1.4em
+\title{Distinct pair products and multiplied semiprimes:\\
+a lower bound for Erd\H{o}s Problem~425}
+\author{Adam McKenna\thanks{\texttt{adam@flounder.net}}}
+\date{December 29, 2026 (version 1.0.0)}
+\hypersetup{pdftitle={Distinct pair products and multiplied semiprimes: a lower bound for Erdos Problem 425},
+ pdfauthor={Adam McKenna},bookmarksnumbered=true}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(F(n)\) be the largest size of a set \(A\subseteq\{1,\ldots,n\}\) in
+which the products \(ab\) with \(a<b\) are pairwise distinct. Erd\H{o}s
+showed that \(F(n)-\pi(n)\) has order \(n^{3/4}(\log n)^{-3/2}\) and asked
+whether it is asymptotic to a constant multiple of this quantity
+(Problem~425(i)). We prove that
+\[
+ \liminf_{n\to\infty}\frac{F(n)-\pi(n)}{n^{3/4}(\log n)^{-3/2}}\ge 3.8804 .
+\]
+The construction adds integers \(kpq\), with \(p,q\) primes and a multiplier
+\(k\in\{1,2,3\}\). Colouring the edge \(\{p,q\}\) by \(k\), it is enough that
+every pair of primes be joined by at most one monochromatic path of length
+two, and Bose's relative difference set gives such colourings. The bound and
+the general band principle behind it are formalised in Lean~4 with no
+hypotheses. This is not the best claimed lower bound: J.~C. Osorio Oviedo
+announced \(4.45816279\) in a note dated December 28, 2026, by a construction
+that also uses multiplied semiprimes. The existence of the limit remains open.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B83;
+Secondary 05C35, 05B10, 11N05, 68V20.
+
+\smallskip
+\noindent\textbf{Keywords.} multiplicative Sidon sets, distinct products,
+Erd\H{o}s problems, relative difference sets, edge-coloured graphs, Lean.
+
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Let \(F(n)\) be the largest size of a set \(A\subseteq\{1,\ldots,n\}\) such
+that the products \(ab\), with \(a<b\) in \(A\), are pairwise distinct. The
+primes up to \(n\) form such a set, and the question is how much larger
+\(F(n)\) is than \(\pi(n)\). Erd\H{o}s proved in 1938~\cite{Er38} that
+\(F(n)\ge\pi(n)+n^{3/4}/(36(\log n)^{3/2})\) for large \(n\), and
+in~\cite{Er68} that
+\begin{equation}\label{eq:order}
+ \pi(n)+c_1\frac{n^{3/4}}{(\log n)^{3/2}}\le F(n)\le
+ \pi(n)+c_2\frac{n^{3/4}}{(\log n)^{3/2}}
+\end{equation}
+for absolute constants \(0<c_1\le c_2\). Problem~425(i) in Bloom's
+collection~\cite{Bloom} asks whether there is a constant \(c\) with
+\(F(n)=\pi(n)+(c+o(1))n^{3/4}(\log n)^{-3/2}\). Part~(ii) of the problem
+concerns products of \(r\) elements and is not treated here.
+
+Throughout, \(\log\) is the natural logarithm and
+\[
+ X_n=\frac{\sqrt n}{\log n},\qquad\text{so that}\qquad
+ X_n^{3/2}=\frac{n^{3/4}}{(\log n)^{3/2}} .
+\]
+
+\subsection{Results}
+The bands, the numbers \(G_b\) and the constant
+\[
+ C^*=3.88046878895653\ldots
+\]
+are defined by the table in Section~\ref{sec:table}.
+
+\begin{theorem}\label{thm:main}
+For every \(c<C^*\) and all sufficiently large \(n\),
+\[
+ F(n)\ge\pi(n)+c\,\frac{n^{3/4}}{(\log n)^{3/2}} .
+\]
+In particular
+\(\liminf_{n\to\infty}(F(n)-\pi(n))(\log n)^{3/2}n^{-3/4}\ge3.8804\).
+\end{theorem}
+
+Theorem~\ref{thm:main} is a case of a general statement. For a bounded set
+\(W\subset(0,\infty)\) that is a finite union of intervals, and an integer
+\(k\ge1\), let
+\[
+ A_k(W)=\lambda^2\{(s,t)\in W\times W: kst\le1\},
+\]
+where \(\lambda^2\) is planar Lebesgue measure. For \(m\in\{1,2,3\}\) put
+\(K_m=\{1,\ldots,m\}\).
+
+\begin{theorem}[band principle]\label{thm:band}
+Let \(W_1,\ldots,W_r\subset(0,\infty)\) be pairwise disjoint sets, each a
+finite union of bounded intervals of positive length with positive left
+endpoints. Let \(m_b\in\{1,2,3\}\) and let \(M_b\) be the Lebesgue measure of
+\(W_b\). Then, as \(n\to\infty\),
+\[
+ F(n)\ge\pi(n)+\Bigl(\sum_{b=1}^rG_b-o(1)\Bigr)X_n^{3/2},
+ \qquad
+ G_b=\frac{\sqrt2\sum_{k\in K_{m_b}}A_k(W_b)}{\sqrt{m_bM_b}} .
+\]
+\end{theorem}
+
+The interval \(W_b\) describes a set of primes: it consists of the primes
+\(p\) with \(p/\sqrt n\in W_b\). These primes are removed from the set of all
+primes and replaced by integers \(kpp'\le n\), one for each selected edge
+\(\{p,p'\}\) of a graph on them. With \(m_b=1\) in every band, \(G_b\) is the
+band coefficient of Kitamura~\cite{Kitamura}.
+
+\subsection{Earlier and concurrent work}\label{sec:prior}
+Replacing primes near \(\sqrt n\) by semiprimes chosen along the edges of
+graphs without four-cycles goes back to Erd\H{o}s. Table~\ref{tab:constants}
+lists the explicit lower constants that we know.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lower constant & Source & Date\\
+\midrule
+\(1/36\) & Erd\H{o}s~\cite{Er38} & 1938\\
+\(2^{11/4}/3^{3/4}\approx2.951\) & Woett, Lean file~\cite{WoettLower} & April 2026\\
+\(2^{3/4}\approx1.681\) (sketch) & vilc, forum thread~\cite{Forum} & May 2026\\
+\(3.499\) & Kitamura~\cite{Kitamura} & June 6, 2026\\
+\(3.8804\) & Theorem~\ref{thm:main} & December 25, 2026\\
+\(4.45816279\) (claimed) & Osorio Oviedo~\cite{OsorioBands} & December 28, 2026\\
+\bottomrule
+\end{tabular}
+\caption{Explicit lower bounds for
+\(\liminf(F(n)-\pi(n))(\log n)^{3/2}n^{-3/4}\). The date given for
+Theorem~\ref{thm:main} is that of our proof in a repository that was then
+private; see the text.}
+\label{tab:constants}
+\end{table}
+
+\paragraph{Kitamura.} The arrangement in bands, each pairing a lower window of
+primes with an upper window, and the random embedding of an extremal graph
+into a band are due to Kitamura~\cite{Kitamura}, whose Lean proof of the
+constant \(3.499\) takes the prime number theorem as a hypothesis. That
+construction uses primes and semiprimes only.
+
+\paragraph{Osorio Oviedo.} A note dated December 28, 2026~\cite{OsorioBands}
+states
+\[
+ \liminf_{n\to\infty}(F(n)-\pi(n))(\log n)^{3/2}n^{-3/4}\ge4.45816279,
+\]
+with a certificate in rational arithmetic and no formal proof. This exceeds
+the constant of Theorem~\ref{thm:main}, and we do not claim the best known
+bound. The note also uses integers \(mpp'\). The multiplier is allowed up to
+a capacity that varies with the size of the prime, and the graph is only
+required to have no four-cycle whose two pairs of opposite multipliers have
+equal products. That condition is weaker than the one used here. With the
+capacity constant and equal to \(m_b\) on \(W_b\), the weight
+\(\int_{W_b}k\) of that note is \(m_bM_b\) and its area is
+\(\sum_{k\le m_b}A_k(W_b)\), so its construction theorem contains
+Theorem~\ref{thm:band} (conditional on that theorem). Our construction and
+its Lean proof are dated December 25 and 26, 2026, and were obtained
+independently of the note; they were not public on December 28, and we make
+no claim of priority. We have read the proof of the construction theorem
+of~\cite{OsorioBands} once and found no gap. This is not an audit, we did
+not run its certificate program, and we rely on the note for the value
+\(4.45816279\).
+
+\paragraph{Upper bounds.} For the limit superior, Woett announced a constant
+below \(13.1\) in May 2026, with some analytic estimates taken as axioms in
+Lean~\cite{Forum}. Tiruviluamala announced a constant below
+\(9.48\)~\cite{Tiruviluamala}. Osorio Oviedo announced a constant below
+\(8.78\), together with a reduction of the excess \(F(n)-\pi(n)\) to an
+extremal problem for graphs with integer labels~\cite{OsorioCore}. We have not
+checked any of these.
+
+\paragraph{Finite values.} The function \(F\) is sequence A400464 of the
+OEIS~\cite{OEIS}. Recent public computations include certified exact values
+for \(N\le110\)~\cite{Torres} and lower bounds for some \(N\le159\)~\cite{Balsa}.
+They do not bear on the asymptotic constant.
+
+\paragraph{The designs.} The graphs of Section~\ref{sec:designs} are built on
+the quotient of a Sidon set of Bose--Chowla type by a subgroup. Without the
+colours, this is the construction of F\"uredi~\cite{Furedi} (which we have not
+read and know through~\cite{TaitTimmons}) and of Tait and
+Timmons~\cite[Section~4]{TaitTimmons}: for a subgroup of order \(t\mid q-1\) it
+gives graphs without \(K_{2,t+1}\). What we use in addition is the element of
+the subgroup as the colour of an edge, the bound of one monochromatic path of
+length two per pair of vertices, and the deletion that handles subgroups of
+order \(m\mid q^2-1\).
+
+\subsection{Why multipliers help}
+For semiprimes, any four-cycle \(p_1p_2p_3p_4\) gives the collision
+\((p_1p_2)(p_3p_4)=(p_1p_4)(p_2p_3)\), so two vertices may have at most one
+common neighbour. When each edge carries a multiplier, two paths of length two
+between the same vertices are harmless if their colours are mixed. On a vertex
+set of size \(N\), counting monochromatic paths then allows about
+\(\sqrt m\,N^{3/2}/2\) edges with \(m\) colours, against \(N^{3/2}/2\) with
+one, and Lemma~\ref{lem:design} attains this order. The price is that an edge
+of colour \(k\) needs \(kpp'\le n\), which shrinks the usable region under the
+hyperbola.
+
+\section{Notation}\label{sec:notation}
+A prime \(p\) has \emph{position} \(p/\sqrt n\). For a set \(W\) of positions
+let \(B(W)=\{p \text{ prime}: p/\sqrt n\in W\}\).
+
+The multiplier sets \(K_m\) with \(m\le3\) consist of \(1\) and primes.
+Therefore:
+
+\smallskip
+\noindent\textbf{(MS)} \emph{If \(k_1,k_2,k_3,k_4\in K_m\) and
+\(k_1k_2=k_3k_4\), then \(\{k_1,k_2\}=\{k_3,k_4\}\) as multisets.} A product
+of two elements of \(\{1\}\cup\{\text{primes}\}\) determines the multiset of
+its factors by unique factorisation.
+
+\smallskip
+A \emph{coloured graph} \((\Gamma,\chi)\) is a simple graph \(\Gamma\) with a
+map \(\chi\) from its edge set to a set of colours. For vertices \(x\ne y\), a
+\emph{monochromatic cherry} with endpoints \(\{x,y\}\) and centre
+\(z\notin\{x,y\}\) is a pair of edges \(\{x,z\},\{y,z\}\) with
+\(\chi(\{x,z\})=\chi(\{y,z\})\).
+
+\smallskip
+\noindent\textbf{(MC)} \emph{\((\Gamma,\chi)\) has property MC if every pair of
+distinct vertices is the endpoint pair of at most one monochromatic cherry.}
+
+\section{Bose's relative difference set}\label{sec:bose}
+Let \(q\) be an odd prime, \(G=\Z/(q^2-1)\Z\), \(\alpha\) a generator of the
+cyclic group \(\F_{q^2}^{\times}\) (so \(\alpha\notin\F_q\)), and
+\(x^2+f_1x+f_0\) the minimal polynomial of \(\alpha\) over \(\F_q\). Put
+\[
+ D=\{i\in G:\alpha^i\in\alpha+\F_q\}.
+\]
+
+\begin{lemma}[Bose~\cite{Bose}]\label{lem:bose}
+We have \(|D|=q\), and for every \(g\in G\setminus\{0\}\) there is at most one
+ordered pair \((d,d')\in D^2\) with \(d-d'=g\).
+\end{lemma}
+
+\begin{proof}
+For \(s\in\F_q\) we have \(\alpha+s\ne0\), so \(\alpha+s=\alpha^i\) for exactly
+one \(i\in G\); hence \(|D|=q\). Suppose \(d-d'=g\) with
+\(\alpha^d=\alpha+s\) and \(\alpha^{d'}=\alpha+t\). Then
+\(\alpha+s=\alpha^g(\alpha+t)\). Write \(\alpha^g=\rho_0+\rho_1\alpha\) with
+\(\rho_0,\rho_1\in\F_q\). Using \(\alpha^2=-f_1\alpha-f_0\) and comparing
+coefficients in the basis \(\{1,\alpha\}\),
+\[
+ s=\rho_0t-\rho_1f_0,\qquad 1=\rho_0+\rho_1t-\rho_1f_1 .
+\]
+If \(\rho_1\ne0\), the second equation determines \(t\), then the first
+determines \(s\), and \((s,t)\) determines \((d,d')\). If \(\rho_1=0\), the
+second equation gives \(\rho_0=1\), so \(\alpha^g=1\) and \(g=0\), which is
+excluded.
+\end{proof}
+
+\section{Coloured designs}\label{sec:designs}
+
+\begin{lemma}\label{lem:design}
+Let \(q\ge5\) be a prime and \(m\in\{1,2,3\}\), so that \(m\mid q^2-1\). Let
+\(V\) be the subgroup of \(G\) of order \(m\) and \(T\subset G\) a set of
+coset representatives of \(V\), so \(|T|=(q^2-1)/m\). There is a coloured
+graph \((\Gamma,\chi)\) on \(T\) with colour set \(V\) that has property MC and
+satisfies
+\[
+ |E(\Gamma)|\ge\frac{|T|\,(q-2m+1)}2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Call a coset \(C\) of \(V\) \emph{rich} if \(|D\cap C|\ge2\). Join distinct
+\(x,z\in T\) if the coset \(x+z+V\) is not rich and contains an element of
+\(D\). It then contains exactly one, say \(x+z+c\) with \(c\in V\), and we set
+\(\chi(\{x,z\})=c\). The definition is symmetric in \(x\) and \(z\).
+
+\emph{Property MC.} Let \(x\ne y\) in \(T\), and let \(z\) be the centre of a
+monochromatic cherry of colour \(c\) with endpoints \(\{x,y\}\). Then
+\(x+z+c\in D\) and \(y+z+c\in D\), so \(w=z+c\) lies in
+\((D-x)\cap(D-y)\). The map \(T\times V\to G\), \((z,c)\mapsto z+c\), is a
+bijection, so distinct cherries give distinct \(w\). By Lemma~\ref{lem:bose}
+with \(g=x-y\ne0\) we have \(|(D-x)\cap(D-y)|\le1\).
+
+\emph{Edge count.} Fix \(x\in T\). The \(q\) elements \(w\in D-x\) correspond
+bijectively to the pairs \((z,c)\in T\times V\) with \(x+z+c\in D\). Such a
+pair gives an edge \(\{x,z\}\) of colour \(c\) unless (a) \(z=x\), or (b) the
+coset \(x+z+V\), which contains \(x+w\), is rich. By Lemma~\ref{lem:bose} the
+number of ordered pairs of distinct elements of \(D\) in a common coset of
+\(V\) is at most \(|V\setminus\{0\}|=m-1\). Hence
+\[
+ R:=\sum_{C\text{ rich}}|D\cap C|\le\sum_C|D\cap C|\,(|D\cap C|-1)\le m-1 .
+\]
+Case (b) removes at most \(R\) values of \(w\). Case (a) concerns the elements
+of \(D\) in the coset \(2x+V\): if that coset is not rich there is at most
+one, and if it is rich they are already counted in (b). Distinct surviving
+\(w\) give distinct neighbours \(z\), since a coset that is not rich holds at
+most one element of \(D\). So \(\deg_\Gamma(x)\ge q-1-R\ge q-m\), and
+\(|E(\Gamma)|\ge|T|(q-m)/2\ge|T|(q-2m+1)/2\).
+\end{proof}
+
+\begin{remark}
+If \(m\mid q-1\), then \(V\) lies in the subgroup of order \(q-1\), which
+corresponds to \(\F_q^{\times}\), so no coset of \(V\) is rich, and the
+underlying graph is the graph of~\cite[Section~4]{TaitTimmons} with \(t=m\) up
+to the choice of representatives. The argument for MC and the edge count then
+hold for every such \(m\), and \(\{1\}\cup\{\text{primes}\}\) satisfies the
+analogue of (MS). We use only \(m\le3\).
+\end{remark}
+
+\section{The integer realisation}\label{sec:integers}
+
+\begin{lemma}\label{lem:real}
+Let \(n\ge1\) and let \(B_1,\ldots,B_r\) be pairwise disjoint sets of primes,
+all greater than \(3\). For each \(b\) let \((\Gamma_b,\chi_b)\) be a coloured
+graph on \(B_b\) with property MC and colour set \(V_b\), and let
+\(\pi_b:V_b\to K_{m_b}\) be injective. Let \(E_b^*\) be a set of edges
+\(e=\{p,p'\}\) of \(\Gamma_b\) with \(k_epp'\le n\), where
+\(k_e=\pi_b(\chi_b(e))\). Put
+\[
+ A=\Bigl(\{\text{primes}\le n\}\setminus\bigcup_bB_b\Bigr)\cup
+ \Bigl\{k_epp':e=\{p,p'\}\in\bigcup_bE_b^*\Bigr\}.
+\]
+Then \(A\subseteq\{1,\ldots,n\}\),
+\(|A|=\pi(n)-\sum_b|B_b\cap[1,n]|+\sum_b|E_b^*|\), and the products \(ab\)
+with \(a<b\) in \(A\) are distinct.
+\end{lemma}
+
+\begin{proof}
+Call an element of the second kind an \emph{edge element}. Its multiplier has
+no prime factor larger than \(3\), so unique factorisation recovers from
+\(k_epp'\) both \(\{p,p'\}\) and \(k_e\). Hence distinct edges give distinct
+edge elements, and an edge element is not prime; this gives the formula for
+\(|A|\). For \(a\in A\) let \(v(a)\) be the multiset of prime factors of \(a\)
+that lie in \(\bigcup_bB_b\). It is empty if \(a\) is a prime of \(A\), and it
+is the pair of endpoints if \(a\) is an edge element.
+
+Suppose \(ab=cd\) with \(a\ne b\), \(c\ne d\) and \(\{a,b\}\ne\{c,d\}\). Then
+\(v(a)+v(b)=v(c)+v(d)\) as multisets, so \(\{a,b\}\) and \(\{c,d\}\) contain
+the same number \(j\in\{0,1,2\}\) of edge elements.
+
+\emph{Case \(j=0\).} All four are primes, so \(\{a,b\}=\{c,d\}\).
+
+\emph{Case \(j=1\).} Say \(a\) and \(c\) are the edge elements. Their vertex
+parts agree, so they come from the same edge. An edge has one colour, so
+\(a=c\), and then \(b=d\).
+
+\emph{Case \(j=2\).} Write \(a=k_1e_1\), \(b=k_2e_2\), \(c=k_3e_3\),
+\(d=k_4e_4\), where \(e_i\) stands for both an edge and the product of its
+endpoints. Since \(a\ne b\) and each edge has one colour, \(e_1\ne e_2\), and
+likewise \(e_3\ne e_4\). The multisets of endpoints agree and
+\(k_1k_2=k_3k_4\). If \(\{e_1,e_2\}=\{e_3,e_4\}\), the multipliers match edge
+by edge and \(\{a,b\}=\{c,d\}\). So \(\{e_1,e_2\}\ne\{e_3,e_4\}\). If \(e_1\)
+and \(e_2\) shared a vertex \(v\), the endpoint multiset would be
+\(\{v,v,x,y\}\), whose only splitting into two edges without loops is
+\(\{v,x\},\{v,y\}\). Hence \(e_1=\{p,q\}\) and \(e_2=\{r,s\}\) with
+\(p,q,r,s\) distinct, and \(\{e_3,e_4\}\) is one of the other two perfect
+matchings of \(\{p,q,r,s\}\). By symmetry in \(r\) and \(s\), take
+\(e_3=\{p,r\}\) and \(e_4=\{q,s\}\). The four edges connect \(p,q,r,s\), so
+they lie in one graph \(\Gamma_b\). By (MS) either \((k_1,k_2)=(k_3,k_4)\) or
+\((k_1,k_2)=(k_4,k_3)\), and since \(\pi_b\) is injective, equal multipliers
+inside \(B_b\) mean equal colours. In the first case \(\{p,q\},\{p,r\}\) form a
+monochromatic cherry with endpoints \(\{q,r\}\) and centre \(p\), and
+\(\{r,s\},\{q,s\}\) form one with the same endpoints and centre \(s\). In the
+second case \(\{p,q\},\{q,s\}\) form a monochromatic cherry with endpoints
+\(\{p,s\}\) and centre \(q\), and \(\{r,s\},\{p,r\}\) form one with the same
+endpoints and centre \(r\). Both contradict MC.
+\end{proof}
+
+The primes \(2\) and \(3\) stay in \(A\) although they are also multipliers:
+an identity such as \(2\cdot(3pp')=3\cdot(2pp')\) would need the edge
+\(\{p,p'\}\) to carry two colours.
+
+\section{Embedding and counting}\label{sec:count}
+
+\begin{lemma}\label{lem:average}
+Let \((\Gamma,\chi)\) be a coloured graph on a finite set \(T\) with a colour
+set \(V\), \(|V|=m\). Let \(B\) be a finite set with
+\(|B|\ge\max(|T|,2)\), and for \(k\in K_m\) let \(\Pi_k\) be a set of
+\(2\)-subsets of \(B\). There are an injection \(\sigma:T\to B\) and a
+bijection \(\pi:V\to K_m\) such that the number of edges \(e=\{x,z\}\) of
+\(\Gamma\) with \(\{\sigma x,\sigma z\}\in\Pi_{\pi(\chi(e))}\) is at least
+\[
+ \frac{|E(\Gamma)|}{m}\cdot
+ \frac{\sum_{k\in K_m}|\Pi_k|}{\binom{|B|}2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(\sigma\) uniformly among injections and \(\pi\) uniformly among
+bijections, independently. For a fixed edge \(e\), the set
+\(\{\sigma x,\sigma z\}\) is a uniformly distributed \(2\)-subset of \(B\), and
+\(\pi(\chi(e))\) is uniform on \(K_m\) and independent of it. So the
+probability of the event is
+\(m^{-1}\sum_k|\Pi_k|/\binom{|B|}2\). Sum over the edges and choose a pair
+\((\sigma,\pi)\) at least as good as the expectation.
+\end{proof}
+
+\begin{lemma}\label{lem:pnt}
+Fix \(0<a<b\), \(0<c<d\) and an integer \(k\ge1\). As \(n\to\infty\):
+\begin{enumerate}[label=(\arabic*)]
+\item \(|B((a,b])|=(2(b-a)+o(1))X_n\);
+\item the number of pairs \((p,p')\) with \(p\in B((a,b])\),
+\(p'\in B((c,d])\) and \(kpp'\le n\) equals
+\((4\lambda^2\{(s,t)\in(a,b]\times(c,d]:kst\le1\}+o(1))X_n^2\).
+\end{enumerate}
+Moreover, for every fixed \(\varepsilon>0\) and all large \(y\) there is a
+prime in \([(1-\varepsilon)y,y]\).
+\end{lemma}
+
+\begin{proof}
+Part (1) and the last statement follow from the prime number theorem
+\(\pi(x)=(1+o(1))x/\log x\) and from
+\(\log(\beta\sqrt n)=(\tfrac12+o(1))\log n\) for fixed \(\beta>0\). For (2),
+split \((a,b]\) into \(L\) intervals \(I_j=(s_{j-1},s_j]\) of equal length. For
+\(p\in B(I_j)\) with position \(s=p/\sqrt n\), the admissible \(p'\) are those
+in \(B((c,\min(d,1/(ks))])\), an empty interval counting as zero. Their number
+lies between \(|B((c,\min(d,1/(ks_j))])|\) and
+\(|B((c,\min(d,1/(ks_{j-1}))])|\). By (1), applied to finitely many fixed
+intervals, the count in (2) lies between \(4X_n^2\) times the lower and upper
+Riemann sums of \(f(s)=(\min(d,1/(ks))-c)_+\) for this partition, up to
+\(o(X_n^2)\) for each fixed \(L\). Since \(f\) is monotone, the two sums differ
+by at most \((b-a)f(a)/L\). Letting \(L\to\infty\) gives (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band}]
+The numbers \(M_b\) and \(A_k(W_b)\) do not change if each interval is
+replaced by the half-open interval \((x,y]\) with the same endpoints, and the
+new sets are still pairwise disjoint. So we may assume that every \(W_b\) is a
+finite disjoint union of intervals \((x,y]\) with \(x>0\).
+
+Fix \(\varepsilon\in(0,1)\) and let \(B_b=B(W_b)\cap(3,n]\). For large \(n\)
+the sets \(B_b\) are pairwise disjoint, consist of primes greater than \(3\),
+and satisfy \(|B_b|=(2M_b+o(1))X_n\) by Lemma~\ref{lem:pnt}(1). By the last
+statement of Lemma~\ref{lem:pnt} we may choose a prime \(q_b\) with
+\((q_b^2-1)/m_b\in[(1-\varepsilon)|B_b|,|B_b|]\). Take \((\Gamma_b,\chi_b)\)
+from Lemma~\ref{lem:design} on a set \(T_b\) with
+\(|T_b|=(q_b^2-1)/m_b\), so that \(q_b\ge\sqrt{m_b|T_b|}\). For
+\(k\in K_{m_b}\) let \(\Pi_{b,k}\) be the set of \(2\)-subsets
+\(\{p,p'\}\subset B_b\) with \(kpp'\le n\). Lemma~\ref{lem:pnt}(2), applied to
+each pair of intervals of \(W_b\), with the \(O(X_n)\) diagonal pairs removed,
+gives \(|\Pi_{b,k}|=(2A_k(W_b)+o(1))X_n^2\). Lemma~\ref{lem:average} gives
+\(\sigma_b\) and \(\pi_b\). Transport \((\Gamma_b,\chi_b)\) along \(\sigma_b\)
+to \(B_b\), and let \(E_b^*\) consist of the edges \(e=\{p,p'\}\) that lie in
+\(\Pi_{b,\pi_b(\chi_b(e))}\). Since
+\(|E(\Gamma_b)|\ge|T_b|(q_b-5)/2\) and \(|B_b|=(2M_b+o(1))X_n\),
+\begin{align*}
+ |E_b^*|&\ge\frac{|E(\Gamma_b)|}{m_b}\cdot
+ \frac{\sum_k|\Pi_{b,k}|}{\binom{|B_b|}2}\\
+ &\ge(1-\varepsilon)^{3/2}(1-o(1))\,
+ \frac{|B_b|^{3/2}\sqrt{m_b}}{2m_b}\cdot
+ \frac{\sum_k2A_k(W_b)X_n^2}{|B_b|^2/2}\\
+ &=(1-\varepsilon)^{3/2}(1-o(1))\,
+ \frac{\sqrt2\sum_kA_k(W_b)}{\sqrt{m_bM_b}}\,X_n^{3/2},
+\end{align*}
+where \(k\) runs over \(K_{m_b}\). Lemma~\ref{lem:real} gives an admissible set
+\(A\) with \(|A|\ge\pi(n)-\sum_b|B_b|+\sum_b|E_b^*|\). Here
+\(\sum_b|B_b|=O(X_n)=o(X_n^{3/2})\). Since \(\varepsilon\) is arbitrary, the
+theorem follows.
+\end{proof}
+
+\section{The band table and Theorem~\ref{thm:main}}\label{sec:table}
+We take twelve bands \(W_b=L_b\cup U_b\), \(b=0,\ldots,11\), each the union of
+a lower window \(L_b\) and an upper window \(U_b\), with \(m_b\) colours as in
+Table~\ref{tab:bands}. All decimals are exact rational numbers.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rllcr@{}}
+\toprule
+\(b\) & \(L_b\) & \(U_b\) & \(m_b\) & \(G_b\)\\
+\midrule
+0 & \((2.0238\mathrm{e}{-}10,\ 6.3589\mathrm{e}{-}10]\) & \((359149000,\ 2096944000]\) & 2 & 0.0000536405\\
+1 & \((6.3589\mathrm{e}{-}10,\ 3.6464\mathrm{e}{-}9]\) & \((69456600,\ 359149000]\) & 3 & 0.0001658063\\
+2 & \((3.6464\mathrm{e}{-}9,\ 1.2642\mathrm{e}{-}8]\) & \((12284190,\ 69456600]\) & 3 & 0.0002644568\\
+3 & \((1.2642\mathrm{e}{-}8,\ 1.18206\mathrm{e}{-}7]\) & \((1457760,\ 12284190]\) & 3 & 0.0011426589\\
+4 & \((1.18206\mathrm{e}{-}7,\ 9.38638\mathrm{e}{-}7]\) & \((198580,\ 1457760]\) & 3 & 0.0030782924\\
+5 & \((9.38638\mathrm{e}{-}7,\ 6.57326\mathrm{e}{-}6]\) & \((28731.6,\ 198580]\) & 3 & 0.0078840500\\
+6 & \((6.57326\mathrm{e}{-}6,\ 4.45544\mathrm{e}{-}5]\) & \((4252.46,\ 28731.6]\) & 3 & 0.0203290367\\
+7 & \((4.45544\mathrm{e}{-}5,\ 3.01986\mathrm{e}{-}4]\) & \((631.114,\ 4252.46]\) & 3 & 0.0528848691\\
+8 & \((3.01986\mathrm{e}{-}4,\ 2.02691\mathrm{e}{-}3]\) & \((94.1748,\ 631.114]\) & 3 & 0.1366090224\\
+9 & \((2.02691\mathrm{e}{-}3,\ 1.35674\mathrm{e}{-}2]\) & \((14.1010,\ 94.1748]\) & 3 & 0.3530474760\\
+10 & \((1.35674\mathrm{e}{-}2,\ 9.10822\mathrm{e}{-}2]\) & \((2.17060,\ 14.1010]\) & 3 & 0.9119698584\\
+11 & \((9.10822\mathrm{e}{-}2,\ 1.18211]\) & \((1.18211,\ 2.17060]\) & 3 & 2.3930396215\\
+\bottomrule
+\end{tabular}
+\caption{The twelve bands. The numbers \(G_b\) are those of
+Theorem~\ref{thm:band}, rounded to ten decimals. Here
+\(x\mathrm{e}{-}j\) means \(x\cdot10^{-j}\).}
+\label{tab:bands}
+\end{table}
+
+The \(24\) windows are pairwise disjoint. The lower window of band \(11\)
+crosses position \(1\), which is allowed since \(A_k\) counts only pairs with
+\(kst\le1\). Define
+\begin{equation}\label{eq:cstar}
+ C^*=\sum_{b=0}^{11}G_b .
+\end{equation}
+Each \(A_k(W_b)\) is a finite sum of areas
+\[
+ \lambda^2\{(s,t)\in[s_0,s_1]\times[t_0,t_1]:kst\le1\}
+ =\int_{s_0}^{s_1}\bigl(\mathrm{clip}(1/(ks),t_0,t_1)-t_0\bigr)\,ds,
+\]
+where \(\mathrm{clip}(x,t_0,t_1)=\max(t_0,\min(t_1,x))\), and these have closed
+forms in logarithms. Bounding the logarithms by rational numbers gives
+\[
+ 3.88046878895653<C^*<3.88046878895654 ;
+\]
+this step is carried out in Lean in exact rational arithmetic. A separate
+evaluation of the closed forms at \(50\) digits gives
+\(C^*=3.880468788956537396\ldots\) (\emph{empirically verified}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Theorem~\ref{thm:band} to the twelve sets \(W_b\). Given \(c<C^*\), the
+error term is eventually smaller than \(C^*-c\). The statement on the limit
+inferior follows since \(3.8804<C^*\).
+\end{proof}
+
+\subsection*{Comparisons and limits of the method}
+The same twelve windows with one colour give about \(3.3099\). On Kitamura's
+twelve windows~\cite{Kitamura} the formula of Theorem~\ref{thm:band} gives
+about \(3.4985\) with one colour and \(3.6767\) with two colours in every band
+(all three \emph{empirically verified}). The value \(3.4990177\) reported
+in~\cite{Kitamura} is the sum of the same twelve band values,
+\(3.4984765\), and a term \(0.0005413\) from an additional layered tail that
+Theorem~\ref{thm:band} does not include. The windows of
+Table~\ref{tab:bands} were found by local numerical optimisation, and we make
+no claim that they are optimal; the constant of~\cite{OsorioBands}, obtained
+with varying capacities, shows that \(3.8804\) is not the limit of this kind
+of construction (conditional on that note). We conjecture nothing about the
+value of the constant \(c\). As a \emph{heuristic}, any argument that
+determines \(c\) has to treat the integers \(kpq\) with bounded \(k\ge2\),
+since they already raise the constant reached by constructions.
+
+\section{The Lean formalization}\label{sec:lean}
+The repository
+\url{https://github.com/mysticflounder/erdos-425} contains a formalisation in
+Lean~\(4\) (version 4.37.0) with Mathlib~\cite{Mathlib} (version 4.37.0).
+
+\paragraph{What is checked.} The following statements are proved with no
+hypotheses beyond those written in them. The prime number theorem is not
+assumed: it is supplied by Mathlib.
+\begin{itemize}
+\item \texttt{Erdos425.erdos\_425}: the bounds
+\(3.88046878895653<C^*<3.88046878895654\), with \(C^*\) defined from
+Table~\ref{tab:bands}, and the first statement of Theorem~\ref{thm:main}.
+\item \texttt{Erdos425.erdos\_425\_liminf}: the second statement of
+Theorem~\ref{thm:main}, with the limit inferior taken in the extended reals.
+\item \texttt{Erdos425.band\_principle}: Theorem~\ref{thm:band} for sets that
+are finite unions of half-open intervals \((x,y]\) with \(x>0\). The \(o(1)\)
+is expressed by an arbitrary \(\delta>0\).
+\end{itemize}
+The statement of Theorem~\ref{thm:band} for other types of interval follows by
+the first paragraph of its proof, which is not formalised. The lemmas are
+formalised in the directory \texttt{Erdos425/}: Lemma~\ref{lem:bose} as the
+existence of a set with the two stated properties,
+Lemmas~\ref{lem:design}--\ref{lem:average} and parts (1) and (2) of
+Lemma~\ref{lem:pnt}; the last statement of Lemma~\ref{lem:pnt} is taken from
+Mathlib.
+
+\paragraph{What is not formalised.} The comparisons with other constants and
+windows, the \(50\)-digit value, the remark after Lemma~\ref{lem:design}, and
+everything said about other work.
+
+\paragraph{Checking.} The file
+\texttt{comparator/Headline/Challenge.lean} imports Mathlib only, writes out
+every definition and states the three results. A reader who accepts that these
+statements say what is claimed need not read the project. The continuous
+integration of the repository runs
+\texttt{leanprover/comparator}~\cite{Comparator}, which checks that the project
+proves the statements of that file, that it uses no axioms other than
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and replays
+the proof in Lean's kernel and in the independent kernel \texttt{nanoda}. The
+project library contains no \texttt{sorry}, no added axiom and no
+\texttt{native\_decide}; the \texttt{sorry} proofs in \texttt{Challenge.lean}
+are intended.
+
+\section{How this work was produced and checked}\label{sec:process}
+The proofs, the programs, the Lean code and the text of this paper were written
+by AI agents (Anthropic Claude models, among them \texttt{claude-opus-5-6}) in
+December 2026. The checks are these.
+\begin{itemize}
+\item The statements listed in Section~\ref{sec:lean} are checked by the Lean
+kernel and by the comparator.
+\item One AI referee checked the informal proof line by line, recomputed
+\(C^*\) by a different method and confirmed the result. Its report is in the
+repository. The report is on the version of the proof dated December 25, 2026,
+and predates the formalisation.
+\item The numerical values marked \emph{empirically verified} come from the
+programs in the repository.
+\item No human has peer-reviewed the mathematics.
+\end{itemize}
+The search for earlier work was last run on December 29, 2026. It covered the
+problem page and its forum thread, a library of mathematics papers, arXiv,
+GitHub, Zenodo, HAL, several preprint servers and problem trackers, zbMATH and
+OpenAlex. It did not reach F\"uredi's paper, MathSciNet, or a working search of
+viXra and rxiv, and a search cannot rule out work that it did not find.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Balsa}
+D.~Balsa,
+\emph{Erd\H{o}s \#425: finite lower bounds}, GitHub repository
+\texttt{davidbp87-droid/erdos-425-lower-bounds-n159}, December 29, 2026.
+\url{https://github.com/davidbp87-droid/erdos-425-lower-bounds-n159}
+
+\bibitem{Bloom}
+T.~F.~Bloom, \emph{Erd\H{o}s Problem \#425},
+\url{https://www.erdosproblems.com/425}, accessed December 29, 2026.
+
+\bibitem{Bose}
+R.~C.~Bose, An affine analogue of Singer's theorem,
+\emph{J. Indian Math. Soc. (N.S.)} \textbf{6} (1942), 1--15.
+
+\bibitem{Comparator}
+\emph{comparator}, GitHub repository \texttt{leanprover/comparator}.
+\url{https://github.com/leanprover/comparator}
+
+\bibitem{Er38}
+P.~Erd\H{o}s, On sequences of integers no one of which divides the product of
+two others and on some related problems,
+\emph{Mitt. Forsch.-Inst. Math. Mech. Univ. Tomsk} \textbf{2} (1938), 74--82.
+
+\bibitem{Er68}
+P.~Erd\H{o}s, On some applications of graph theory to number theoretic
+problems, \emph{Publ. Ramanujan Inst.} \textbf{1} (1968/69), 131--136.
+
+\bibitem{Forum}
+\emph{Erd\H{o}s Problem \#425, discussion thread},
+\url{https://www.erdosproblems.com/forum/thread/425}, accessed
+December 29, 2026.
+
+\bibitem{Furedi}
+Z.~F\"uredi, New asymptotics for bipartite Tur\'an numbers,
+\emph{J. Combin. Theory Ser. A} \textbf{75} (1996), 141--144.
+\href{https://doi.org/10.1006/jcta.1996.0067}{doi:10.1006/jcta.1996.0067}.
+
+\bibitem{Kitamura}
+K.~Kitamura, \emph{Erd\H{o}s \#425: lower bound
+\(F(n)\ge\pi(n)+(3.499-o(1))n^{3/4}/(\log n)^{3/2}\), verified in Lean~4
+assuming only PNT}, GitHub repository
+\texttt{KitaKen1/erdos-425-lower-bound-3499-attempt}, June 2026.
+\url{https://github.com/KitaKen1/erdos-425-lower-bound-3499-attempt}
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library, in \emph{Proceedings of
+the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+(CPP 2020)}, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{OEIS}
+OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences},
+sequence A400464. \url{https://oeis.org/A400464}
+
+\bibitem{OsorioBands}
+J.~C.~Osorio Oviedo, \emph{Integer multipliers for distinct pair products},
+note dated December 28, 2026, in the GitHub repository
+\texttt{osvo/erdos-425-factor-partitions}, file
+\texttt{bands/bands425.tex}, commit \texttt{95f7489}.
+\url{https://github.com/osvo/erdos-425-factor-partitions}
+
+\bibitem{OsorioCore}
+J.~C.~Osorio Oviedo, \emph{A labelled graph reduction for distinct pair
+products}, note dated December 28, 2026, same repository, file
+\texttt{core/core425.tex}, commit \texttt{296776f}.
+\url{https://github.com/osvo/erdos-425-factor-partitions}
+
+\bibitem{TaitTimmons}
+M.~Tait and C.~Timmons, The Zarankiewicz problem in 3-partite graphs,
+\emph{J. Combin. Des.} \textbf{27} (2019), 391--405.
+\href{https://doi.org/10.1002/jcd.21654}{doi:10.1002/jcd.21654};
+arXiv:1801.09219.
+
+\bibitem{Tiruviluamala}
+N.~Tiruviluamala, \emph{A fifty-three-year record on Erd\H{o}s Problem \#539
+and a new world record on multiplicative Sidon sets (Erd\H{o}s Problem \#425)},
+Zenodo, December 2026.
+\href{https://doi.org/10.5281/zenodo.25461840}{doi:10.5281/zenodo.25461840}.
+
+\bibitem{Torres}
+alextorres94, \emph{Certified exact values of \(F(N)\) for Erd\H{o}s Problem
+\#425}, GitHub repository \texttt{alextorres94/erdos-425}, December 28, 2026.
+\url{https://github.com/alextorres94/erdos-425}
+
+\bibitem{WoettLower}
+Woett, \emph{Lower bound for Erd\H{o}s Problem \#425}, Lean source,
+\url{https://github.com/Woett/Lean-files/blob/HEAD/ErdosProblem425Lower.lean}
+
+\end{thebibliography}
+\end{document}

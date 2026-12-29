@@ -9,3 +9,4 @@ Run: lake env lean comparator/Headline/axiom-audit.lean
 
 #print axioms Headline.erdos_425
 #print axioms Headline.erdos_425_liminf
+#print axioms Headline.band_principle
