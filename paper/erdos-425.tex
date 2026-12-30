@@ -59,8 +59,9 @@ Erd\H{o}s problems, relative difference sets, edge-coloured graphs, Lean.
 
 \subsection{The problem}
 Let \(F(n)\) be the largest size of a set \(A\subseteq\{1,\ldots,n\}\) such
-that the products \(ab\), with \(a<b\) in \(A\), are pairwise distinct. The
-primes up to \(n\) form such a set, and the question is how much larger
+that the products \(ab\), with \(a<b\) in \(A\), are pairwise distinct; we
+call such a set \emph{admissible}. The
+primes up to \(n\) form an admissible set, and the question is how much larger
 \(F(n)\) is than \(\pi(n)\). Erd\H{o}s proved in 1938~\cite{Er38} that
 \(F(n)\ge\pi(n)+n^{3/4}/(36(\log n)^{3/2})\) for large \(n\), and
 in~\cite{Er68} that
@@ -106,7 +107,7 @@ where \(\lambda^2\) is planar Lebesgue measure. For \(m\in\{1,2,3\}\) put
 
 \begin{theorem}[band principle]\label{thm:band}
 Let \(W_1,\ldots,W_r\subset(0,\infty)\) be pairwise disjoint sets, each a
-finite union of bounded intervals of positive length with positive left
+nonempty finite union of bounded intervals of positive length with positive left
 endpoints. Let \(m_b\in\{1,2,3\}\) and let \(M_b\) be the Lebesgue measure of
 \(W_b\). Then, as \(n\to\infty\),
 \[
@@ -119,13 +120,17 @@ endpoints. Let \(m_b\in\{1,2,3\}\) and let \(M_b\) be the Lebesgue measure of
 The interval \(W_b\) describes a set of primes: it consists of the primes
 \(p\) with \(p/\sqrt n\in W_b\). These primes are removed from the set of all
 primes and replaced by integers \(kpp'\le n\), one for each selected edge
-\(\{p,p'\}\) of a graph on them. With \(m_b=1\) in every band, \(G_b\) is the
-band coefficient of Kitamura~\cite{Kitamura}.
+\(\{p,p'\}\) of a graph on them. If \(m_b=1\) and \(W_b\) consists of one
+window below position \(1\) and one window above it, then \(G_b\) is the band
+coefficient of Kitamura~\cite{Kitamura}.
 
 \subsection{Earlier and concurrent work}\label{sec:prior}
 Replacing primes near \(\sqrt n\) by semiprimes chosen along the edges of
-graphs without four-cycles goes back to Erd\H{o}s. Table~\ref{tab:constants}
-lists the explicit lower constants that we know.
+graphs without four-cycles goes back to Erd\H{o}s~\cite{Er38}. Splitting these
+primes into ranges, each range below \(\sqrt n\) paired with a range above it,
+is the layered form of that construction formalised by
+Woett~\cite{WoettLower}. Table~\ref{tab:constants}
+lists the main explicit lower constants that we know.
 
 \begin{table}[ht]
 \centering
@@ -148,11 +153,13 @@ private; see the text.}
 \label{tab:constants}
 \end{table}
 
-\paragraph{Kitamura.} The arrangement in bands, each pairing a lower window of
-primes with an upper window, and the random embedding of an extremal graph
-into a band are due to Kitamura~\cite{Kitamura}, whose Lean proof of the
-constant \(3.499\) takes the prime number theorem as a hypothesis. That
-construction uses primes and semiprimes only.
+\paragraph{Kitamura.} The bands as they are used here are due to
+Kitamura~\cite{Kitamura}: one graph on the union of a lower and an upper window,
+so that pairs inside the lower window are used as well, and an averaging
+embedding of an extremal graph that makes every admissible pair under the
+hyperbola usable. His Lean proof of the constant \(3.499\) takes the prime
+number theorem as a hypothesis. That construction uses primes and semiprimes
+only.
 
 \paragraph{Osorio Oviedo.} A note dated December 28, 2026~\cite{OsorioBands}
 states
@@ -191,10 +198,11 @@ They do not bear on the asymptotic constant.
 
 \paragraph{The designs.} The graphs of Section~\ref{sec:designs} are built on
 the quotient of a Sidon set of Bose--Chowla type by a subgroup. Without the
-colours, this is the construction of F\"uredi~\cite{Furedi} (which we have not
-read and know through~\cite{TaitTimmons}) and of Tait and
+colours, this is the construction of Tait and
 Timmons~\cite[Section~4]{TaitTimmons}: for a subgroup of order \(t\mid q-1\) it
-gives graphs without \(K_{2,t+1}\). What we use in addition is the element of
+gives graphs without \(K_{2,t+1}\). They describe these graphs as similar to,
+and not in all cases known to be isomorphic to, the graphs of
+F\"uredi~\cite{Furedi} (which we have not read). What we use in addition is the element of
 the subgroup as the colour of an edge, the bound of one monochromatic path of
 length two per pair of vertices, and the deletion that handles subgroups of
 order \(m\mid q^2-1\).
@@ -202,8 +210,12 @@ order \(m\mid q^2-1\).
 \subsection{Why multipliers help}
 For semiprimes, any four-cycle \(p_1p_2p_3p_4\) gives the collision
 \((p_1p_2)(p_3p_4)=(p_1p_4)(p_2p_3)\), so two vertices may have at most one
-common neighbour. When each edge carries a multiplier, two paths of length two
-between the same vertices are harmless if their colours are mixed. On a vertex
+common neighbour. When each edge carries a multiplier, a four-cycle gives a
+collision only if the two products of multipliers on opposite edges agree. With
+multipliers in \(\{1,2,3\}\) this forces two monochromatic paths of length two,
+possibly of different colours, across one of the two diagonals. So it is enough
+to allow at most one monochromatic path of length two between any two vertices;
+paths with two colours are not counted. On a vertex
 set of size \(N\), counting monochromatic paths then allows about
 \(\sqrt m\,N^{3/2}/2\) edges with \(m\) colours, against \(N^{3/2}/2\) with
 one, and Lemma~\ref{lem:design} attains this order. The price is that an edge
@@ -510,7 +522,8 @@ Each \(A_k(W_b)\) is a finite sum of areas
  =\int_{s_0}^{s_1}\bigl(\mathrm{clip}(1/(ks),t_0,t_1)-t_0\bigr)\,ds,
 \]
 where \(\mathrm{clip}(x,t_0,t_1)=\max(t_0,\min(t_1,x))\), and these have closed
-forms in logarithms. Bounding the logarithms by rational numbers gives
+forms in logarithms. Bounding the logarithms and square roots by rational
+numbers gives
 \[
  3.88046878895653<C^*<3.88046878895654 ;
 \]
@@ -538,7 +551,8 @@ with varying capacities, shows that \(3.8804\) is not the limit of this kind
 of construction (conditional on that note). We conjecture nothing about the
 value of the constant \(c\). As a \emph{heuristic}, any argument that
 determines \(c\) has to treat the integers \(kpq\) with bounded \(k\ge2\),
-since they already raise the constant reached by constructions.
+since with them the same windows give a larger constant than with primes and
+semiprimes alone.
 
 \section{The Lean formalization}\label{sec:lean}
 The repository
@@ -682,7 +696,7 @@ arXiv:1801.09219.
 
 \bibitem{Tiruviluamala}
 N.~Tiruviluamala, \emph{A fifty-three-year record on Erd\H{o}s Problem \#539
-and a new world record on multiplicative Sidon sets (Erd\H{o}s Problem \#425)},
+(\(h(n)\ge\lceil2\sqrt n\rceil-1\)) and a new world record on multiplicative Sidon sets (Erd\H{o}s Problem \#425)},
 Zenodo, December 2026.
 \href{https://doi.org/10.5281/zenodo.25461840}{doi:10.5281/zenodo.25461840}.
 

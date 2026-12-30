@@ -64,13 +64,17 @@ F(N), N ≤ 110) and
 (lower bounds for some N ≤ 159).
 
 **Taken from earlier work.** Replacing primes near √n by semiprimes pq along the
-edges of C₄-free graphs goes back to Erdős. The bands (a lower window paired with an
-upper window) and the random embedding are Kitamura's; with one colour in every band
-our formula is his band coefficient. The relative difference set of Lemma 1 is due to
-R. C. Bose (J. Indian Math. Soc. 6, 1942). The quotient of such a set by a subgroup,
-as a graph without colours, is the construction of Z. Füredi (J. Combin. Theory Ser. A
-75, 1996; we have not read it) and of M. Tait and C. Timmons
-([arXiv:1801.09219](https://arxiv.org/abs/1801.09219), Section 4).
+edges of C₄-free graphs goes back to Erdős. Splitting those primes into ranges, each
+range below √n paired with a range above it, is the layered form formalised by Woett.
+The bands as used here are Kitamura's: one graph on the union of a lower and an upper
+window, and an averaging embedding that makes every pair under the hyperbola usable.
+With one colour, and one window below position 1 and one above it, our band formula is
+his band coefficient. The relative difference set of Lemma 1 is due to R. C. Bose
+(J. Indian Math. Soc. 6, 1942). The quotient of such a set by a subgroup, as a graph
+without colours, is the construction of M. Tait and C. Timmons
+([arXiv:1801.09219](https://arxiv.org/abs/1801.09219), Section 4), who describe it as
+similar to, and not in all cases known to be isomorphic to, the construction of
+Z. Füredi (J. Combin. Theory Ser. A 75, 1996; we have not read it).
 
 ## What is proved here
 
@@ -86,7 +90,8 @@ In particular, liminf (F(n) − π(n)) (log n)^{3/2} n^{-3/4} ≥ 3.8804.
 **Theorem 2** (PROVEN), the general band principle: a lower bound for every finite
 family of disjoint bands of primes with 1, 2 or 3 colours each.
 
-The construction, which was not in the work found on 25 December:
+The parts of the construction for which we found no source dated before
+28 December 2026 (the graphs under the designs are the earlier ones named above):
 
 - elements k·p·q with k ∈ {1, 2, 3}. Colour the edge {p, q} by k; all products stay
   distinct if each pair of vertices is the endpoint pair of at most one monochromatic
@@ -96,7 +101,8 @@ The construction, which was not in the work found on 25 December:
 - the band formula for m colours, twelve bands, and the constant C\*.
 
 The twelve bands come from a local numerical optimisation; they are not claimed to be
-optimal.
+optimal. The optimiser command below ends at about 3.880510, slightly above C\*
+(EMPIRICALLY VERIFIED, double precision); the theorems use the table as printed.
 
 Numerical comparisons (EMPIRICALLY VERIFIED, by `certificate.py`, `kk_check.py`,
 `kk_colors.py`): the same windows with one colour give 3.3099; Kitamura's twelve
@@ -154,7 +160,8 @@ from the repository root, `uv run <file>`:
 - `check_design.py`, `full_instance.py`: brute-force checks of the designs and of
   finite sets A.
 - `kk_check.py`, `kk_colors.py`, with `kitamura_12band_windows.csv`: our formula on
-  Kitamura's twelve windows. To print his values next to ours, pass his file
+  Kitamura's twelve windows. The window file is taken from his repository and is under
+  the Apache License 2.0. To print his values next to ours, pass his file
   `records/425_v23_interval_certificate_clean.csv` to `kk_check.py`.
 - `bands_param.py` (the band formula), `cascade_opt.py` (the optimiser) and
   `cascade_mbest.json` (its output). The optimiser takes a JSON argument:
@@ -196,4 +203,5 @@ See [`CITATION.cff`](CITATION.cff):
 ## Licence
 
 See [`LICENSE`](LICENSE): CC BY 4.0 for text and data, including the paper; MIT for
-code, including the Lean code.
+code, including the Lean code. `kitamura_12band_windows.csv` is third-party data under
+the [Apache License 2.0](LICENSE-APACHE-2.0).

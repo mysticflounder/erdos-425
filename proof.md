@@ -8,8 +8,9 @@ bound for the liminf. It is not the best claimed one: see below.
 
 This file is the working proof that the referee checked and that the Lean code
 follows. The paper [`paper/erdos-425.pdf`](paper/erdos-425.pdf) gives the same
-results with references. Edits after 2026-12-25 add dates and attribution; the
-statements and proofs are those of that date.
+results with references. Edits after 2026-12-25 add dates and attribution and
+correct Remarks 1 and 2 and the description of `check_design.py`; the theorem and
+lemma statements and their proofs are those of that date.
 
 ## Statement
 
@@ -53,7 +54,8 @@ Then, as n → ∞,
   G_b = √2 · Σ_{k ∈ K_{m_b}} A_k(W_b) / √(m_b M_b).        (∗)
 
 Theorem 1 is Theorem 2 applied to the twelve sets W_b of Section 6.
-With m_b = 1 for every b, (∗) becomes Kitamura's band coefficient
+With m_b = 1, and W_b made of one window below position 1 (length P) and one
+above it (length D), the term G_b of (∗) is Kitamura's band coefficient
 G = √2 (P² + 2J)/√(P+D). The script `kk_check.py` evaluates (∗) on his 12
 windows and compares the result with his published band values.
 
@@ -106,10 +108,11 @@ so α^g = 1 and g = 0, which is excluded. ∎
 ## 3. Coloured designs
 
 The quotient of a Bose–Chowla Sidon set by a subgroup, without colours, is the
-construction of Z. Füredi (*J. Combin. Theory Ser. A* 75 (1996) 141–144,
-doi:10.1006/jcta.1996.0067; not read by me) and of M. Tait and C. Timmons
-(arXiv:1801.09219, Section 4), which for a subgroup of order t | q − 1 gives
-graphs without K_{2,t+1}. Lemma 2 adds the colour of an edge, the property MC
+construction of M. Tait and C. Timmons (arXiv:1801.09219, Section 4), which for a
+subgroup of order t | q − 1 gives graphs without K_{2,t+1}. They describe these
+graphs as similar to, and not in all cases known to be isomorphic to, those of
+Z. Füredi (*J. Combin. Theory Ser. A* 75 (1996) 141–144,
+doi:10.1006/jcta.1996.0067; not read by me). Lemma 2 adds the colour of an edge, the property MC
 and the deletion needed for m | q² − 1.
 
 **Lemma 2.** Let q ≥ 5 be a prime and m ∈ {1, 2, 3}, so that m | q² − 1. Let
@@ -144,8 +147,9 @@ counted in (b). So deg_Γ(x) ≥ q − 1 − R ≥ q − m, and
   |E(Γ)| ≥ |T|(q − m)/2 ≥ |T|(q − 2m + 1)/2. ∎
 
 (The brute-force check in `check_design.py` confirms MC and the integer
-realisation of Lemma 3 for q ∈ {5, 7, 11, 13} and m ∈ {2, 3}. It also checks
-the Singer variant. This check is not used in the proof.)
+realisation of Lemma 3 for (q, m) = (5, 2), (7, 2), (7, 3), (11, 2), (11, 3),
+(13, 2). It also checks the Singer variant for q ∈ {7, 13} with m ∈ {1, 3}. This
+check is not used in the proof.)
 
 ## 4. The integer realisation
 
@@ -304,8 +308,10 @@ found by local optimisation (`cascade_opt.py`). I make no optimality claim.
 ## 7. Remarks
 
 1. **Why multipliers help.** For semiprimes, a collision is any 4-cycle, so a pair
-   of vertices may have at most one common neighbour. With colours, only
-   monochromatic cherries use up the pair, and mixed cherries are free. On a
+   of vertices may have at most one common neighbour. With colours, a 4-cycle
+   collides only if the products of opposite multipliers agree, and with
+   multipliers in {1, 2, 3} that forces two monochromatic cherries across one of
+   its diagonals. So only monochromatic cherries are counted by MC. On a
    vertex set of size N the cherry count allows about √m N^{3/2}/2 edges
    instead of N^{3/2}/2. Lemma 2 attains this order. The price is that colour
    k needs k p p' ≤ n, which shrinks the usable region under the hyperbola.
@@ -313,12 +319,13 @@ found by local optimisation (`cascade_opt.py`). I make no optimality claim.
    hyperbola, three colours win.
 2. **Consequence for the upper-bound side (HEURISTIC).** Any argument that
    determines the constant c must handle elements k·p·q with bounded k ≥ 2.
-   These elements already change the leading constant, so the extremal problem
-   is not a pure C₄-free problem on primes.
+   With these elements the same windows give a larger constant than with primes
+   and semiprimes alone, which suggests that the extremal problem is not a pure
+   C₄-free problem on primes.
 3. Larger colour sets {1,2,3,5,…} also satisfy (MS) and Lemma 2 extends to
    m | q − 1 (then V ⊆ H and no coset is rich, and the underlying graph is that
-   of Tait–Timmons, Section 4, with t = m, up to the choice of T). The optimiser never preferred
-   m ≥ 4 in this ansatz (`cascade_opt.py` with choices 1–6).
+   of Tait–Timmons, Section 4, with t = m, up to the choice of T). The optimiser did not prefer
+   m ≥ 4 in this ansatz (`cascade_opt.py` with choices 1–6; EMPIRICALLY VERIFIED).
 
 ## Files
 

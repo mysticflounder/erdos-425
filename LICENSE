@@ -6,6 +6,12 @@ https://creativecommons.org/licenses/by/4.0/
 
 Code, including all Lean code: the MIT License, below.
 
+Exception: kitamura_12band_windows.csv is not covered by either licence above. It holds
+the columns piece, a, b, c, d of records/425_v23_interval_certificate_clean.csv in
+https://github.com/KitaKen1/erdos-425-lower-bound-3499-attempt (the other columns are
+removed), and is distributed under the Apache License, Version 2.0, in the file
+LICENSE-APACHE-2.0.
+
 MIT License
 
 Copyright (c) 2026 mysticflounder
