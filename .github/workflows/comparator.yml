@@ -9,14 +9,6 @@ name: comparator
 on:
   push:
     branches: [main]
-    paths:
-      - 'comparator/**'
-      - 'Erdos425/**'
-      - 'Erdos425.lean'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'lean-toolchain'
-      - '.github/workflows/comparator.yml'
   pull_request:
   workflow_dispatch:
 
