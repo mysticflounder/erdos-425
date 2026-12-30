@@ -194,11 +194,13 @@ open an issue.
 
 ## How to cite
 
+DOI (all versions): [10.5281/zenodo.25785933](https://doi.org/10.5281/zenodo.25785933).
+
 See [`CITATION.cff`](CITATION.cff):
 
 > Adam McKenna, *Distinct pair products and multiplied semiprimes: a lower bound for
 > Erdős Problem 425*, version 1.0.0, December 30, 2026.
-> https://github.com/mysticflounder/erdos-425
+> https://github.com/mysticflounder/erdos-425, doi:10.5281/zenodo.25785933
 
 ## Licence
 
