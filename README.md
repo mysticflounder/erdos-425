@@ -197,7 +197,7 @@ open an issue.
 See [`CITATION.cff`](CITATION.cff):
 
 > Adam McKenna, *Distinct pair products and multiplied semiprimes: a lower bound for
-> Erdős Problem 425*, version 1.0.0, December 29, 2026.
+> Erdős Problem 425*, version 1.0.0, December 30, 2026.
 > https://github.com/mysticflounder/erdos-425
 
 ## Licence
